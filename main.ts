@@ -1,17 +1,24 @@
-// One-line entry for the make.fun bounty below.
-// Written to /output/entry.txt for the judge.
+// Alarm-excuse entry: mornings are an open relationship.
+// Running this writes the alarm clock's excuse to entry.txt.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const line = "I didn't ring because you snoozed nine times yesterday; I assumed mornings were an open relationship.";
+const ALARM_EXCUSE =
+  "I didn't ring because you snoozed nine times yesterday; I assumed mornings were an open relationship.";
 
-if (line.length < 1 || line.length > 200) {
-  console.error(`entry line is ${line.length} characters`);
-  process.exit(1);
+function checkAlarmLine(text: string): void {
+  if (text.length < 1 || text.length > 160) {
+    throw new Error(`alarm excuse must be 1-160 chars, got ${text.length}`);
+  }
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, 'entry.txt'), line + '\n');
-console.log(line);
+checkAlarmLine(ALARM_EXCUSE);
+
+const snoozeDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(snoozeDir, { recursive: true });
+const targetFile = join(snoozeDir, "entry.txt");
+writeFileSync(targetFile, ALARM_EXCUSE + "\n", "utf8");
+console.log(`alarm excuse delivered (${ALARM_EXCUSE.length} chars)`);
+// Ring once here, since the clock itself refused to.
+console.log(ALARM_EXCUSE);
